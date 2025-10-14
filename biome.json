@@ -7,12 +7,11 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["src/**/*.tsx"]
+    "includes": ["src/**/*.ts", "src/**/*.tsx", "!node_modules/", "!dist/"]
   },
   "formatter": {
     "enabled": true,
     "formatWithErrors": false,
-    "ignore": ["dist/", "node_modules/"],
     "attributePosition": "auto",
     "indentStyle": "tab",
     "indentWidth": 2,
