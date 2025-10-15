@@ -1,0 +1,69 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.2.6/schema.json",
+  "vcs": {
+    "enabled": false,
+    "clientKind": "git",
+    "useIgnoreFile": false
+  },
+  "files": {
+    "ignoreUnknown": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true
+    }
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space", // useTabs: false
+    "indentWidth": 2, // tabWidth
+    "lineWidth": 120, // printWidth
+    "lineEnding": "lf", // Prettier endOfLine:auto -> Recommend "lf" for every cross-platform
+    "bracketSpacing": true // bracketSpacing
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single", // singleQuote
+      "jsxQuoteStyle": "single", // jsxSingleQuote
+      "semicolons": "asNeeded", // semi
+      "trailingCommas": "all", // trailingComma
+      "arrowParentheses": "always", // arrowParens
+      "bracketSameLine": false
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        //        "useSortedKeys": "on",
+        "useSortedAttributes": "on",
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              { "type": true }, // (tuỳ chọn) đưa import type lên đầu chunk
+              ":NODE:",
+              ":BLANK_LINE:",
+              ["react", "react/**", "next", "next/**"], // React/Next trước
+              ":PACKAGE:", // TẤT CẢ package bên thứ 3 (react-redux, redux-persist, …)
+              ":BLANK_LINE:",
+              [
+                ":ALIAS:",
+                "~/app/**",
+                "~/configs/**",
+                "~/constants/**",
+                "~/core/**",
+                "~/i18n/**",
+                "~/libs/**",
+                "~/modules/**"
+              ], // alias nội bộ (đặt SAU package)
+              ":BLANK_LINE:",
+              ":PATH:" // ./ và ../
+            ]
+          }
+        }
+      }
+    }
+  }
+}
